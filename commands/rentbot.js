@@ -102,7 +102,7 @@ async function killClone(authId, skipDelete = false) {
 // ==================== MAIN COMMAND HANDLER ====================
 module.exports = {
     command: 'rentbot',
-    aliases: ['clone', 'subbot', 'clones'],
+    aliases: ['subbot', 'clones'],
     category: 'owner',
     description: 'Manage sub‑bots (clones) – start, list, kill',
     usage: '.rentbot start 91305xxxxxxx | .rentbot list | .rentbot kill <id>',

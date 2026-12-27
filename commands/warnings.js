@@ -109,6 +109,6 @@ module.exports = warningsCommand;
     const ctxInfo = message.message?.extendedTextMessage?.contextInfo || {};
     const mentioned = ctxInfo.mentionedJid || [];
     const quoted = ctxInfo.quotedMessage || null;
-    return fn(sock, chatId, message, argsText, context);
+    return fn(sock, chatId, mentioned, message);
   };
 })();

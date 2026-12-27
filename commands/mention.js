@@ -350,3 +350,26 @@ module.exports = {
     mentionToggleCommand,
     setMentionCommand
 };
+
+
+// --- v5.1.0 plugin adapter (commandHandler ke liye, purana export waisa hi) ---
+;(function () {
+  const exp = module.exports;
+  const fn = module.exports.mentionToggleCommand;
+  exp.command = 'mention';
+  exp.aliases = ['setmention'];
+  exp.category = 'general';
+  exp.description = '.mention command';
+  exp.ownerOnly = false;
+  exp.adminOnly = true;
+  exp.handler = async (sock, message, args, context = {}) => {
+    const chatId = context.chatId || message.key.remoteJid;
+    const senderId = context.senderId || message.key.participant || message.key.remoteJid;
+    const argsText = (args || []).join(' ');
+    const cmdName = String(context.rawText || '').trim().split(/\s+/)[0].replace(/^\./, '').toLowerCase() || 'mention';
+    const ctxInfo = message.message?.extendedTextMessage?.contextInfo || {};
+    const mentioned = ctxInfo.mentionedJid || [];
+    const quoted = ctxInfo.quotedMessage || null;
+    return cmdName === 'setmention' ? exp.setMentionCommand(sock, chatId, message, context.isOwnerOrSudoCheck) : exp.mentionToggleCommand(sock, chatId, message, args, context.isOwnerOrSudoCheck);
+  };
+})();

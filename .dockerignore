@@ -1,0 +1,8 @@
+node_modules
+.git
+session
+.env
+tmp
+temp
+baileys_store.json
+error.log

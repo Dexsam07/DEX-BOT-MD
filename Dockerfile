@@ -1,10 +1,17 @@
-FROM quay.io/qasimtech/Dex-Bot-md:latest
+# DEX-BOT-MD by Dex Shyam Chaudhari (DEX SHYAM TECH)
+FROM node:20-bookworm-slim
 
-WORKDIR /root/mega-md
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ffmpeg imagemagick webp git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 
-RUN git clone https://github.com/Dexsam07/DEX-BOT-MD . && \
-    npm install
+WORKDIR /app
 
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund
+
+COPY . .
+
+ENV NODE_ENV=production
 EXPOSE 5000
-
-CMD ["npm", "start"]
+CMD ["node", "index.js"]

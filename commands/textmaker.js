@@ -114,4 +114,27 @@ async function textmakerCommand(sock, chatId, message, q, type) {
     }
 }
 
-module.exports = textmakerCommand; 
+module.exports = textmakerCommand;
+
+
+// --- v5.1.0 plugin adapter (commandHandler ke liye, purana export waisa hi) ---
+;(function () {
+  const exp = module.exports;
+  const fn = module.exports;
+  exp.command = 'metallic';
+  exp.aliases = ['ice', 'snow', 'impressive', 'matrix', 'light', 'neon', 'devil', 'purple', 'thunder', 'leaves', '1917', 'arena', 'hacker', 'sand', 'blackpink', 'glitch', 'fire', 'textmaker'];
+  exp.category = 'general';
+  exp.description = '.metallic command';
+  exp.ownerOnly = false;
+  exp.adminOnly = false;
+  exp.handler = async (sock, message, args, context = {}) => {
+    const chatId = context.chatId || message.key.remoteJid;
+    const senderId = context.senderId || message.key.participant || message.key.remoteJid;
+    const argsText = (args || []).join(' ');
+    const cmdName = String(context.rawText || '').trim().split(/\s+/)[0].replace(/^\./, '').toLowerCase() || 'metallic';
+    const ctxInfo = message.message?.extendedTextMessage?.contextInfo || {};
+    const mentioned = ctxInfo.mentionedJid || [];
+    const quoted = ctxInfo.quotedMessage || null;
+    return fn(sock, chatId, message, argsText, cmdName);
+  };
+})();

@@ -1,66 +1,37 @@
 {
-  "name": "Dex-Bot-md",
-  "description": " Whatsapp automation",
-  "keywords": [
-    "whatsapp Bot"
-  ],
+  "name": "DEX-BOT-MD",
+  "description": "WhatsApp multi-device bot by Dex Shyam Chaudhari (DEX SHYAM TECH)",
+  "keywords": ["whatsapp-bot", "dex-shyam-tech"],
   "repository": "https://github.com/Dexsam07/DEX-BOT-MD",
   "stack": "container",
   "env": {
-    "MONGO_URL": {
-      "description": "Put if you have mongodb database url",
+    "OWNER_NUMBER": {
+      "description": "Bot owner ka number, country code ke saath bina + (jaise 91XXXXXXXXXX). Khaali chhoda to owner commands band rahenge.",
       "required": false,
-      "value": ""
-    },
-    "MYSQL_URL": {
-      "description": "Put if you have mysql database url",
-      "required": false,
-      "value": ""
-    },
-    "POSTGRES_URL": {
-      "description": "Put if you have postgres database url",
-      "required": false,
-      "value": ""
-    },
-     "HKEY": {
-      "description": "Put your Heroku api key Here , Get one from here https://dashboard.heroku.com/account",
-      "required": true,
-      "value": ""
-    },
-     "HAPP": {
-      "description": "Put the Heroku app name, same as above entered",
-      "required": true,
       "value": ""
     },
     "SESSION_ID": {
-      "description": "Put your session id",
-      "required": true,
-      "value": "AS"
+      "description": "Pairing site se mila session id (agar hai). Khaali chhoda to pairing code se login hoga.",
+      "required": false,
+      "value": ""
     },
-     "REMOVEBG_KEY": {
-      "description": "Put your Remove background api key",
+    "PAIRING_NUMBER": {
+      "description": "Pairing code ke liye apna WhatsApp number, country code ke saath bina +.",
+      "required": false,
+      "value": ""
+    },
+    "GIPHY_API_KEY": {
+      "description": "Optional: .gif command ke liye apni Giphy API key.",
+      "required": false,
+      "value": ""
+    },
+    "TENOR_API_KEY": {
+      "description": "Optional: .emojimix command ke liye apni Tenor API key.",
       "required": false,
       "value": ""
     }
-    },
-    "buildpacks": [
-    {
-      "url": "heroku/nodejs"
-    },
-    {
-      "url": "https://github.com/DuckyTeam/heroku-buildpack-imagemagick.git"
-    },
-    {
-      "url": "https://github.com/jonathanong/heroku-buildpack-ffmpeg-latest"
-    },
-    {
-      "url": "https://github.com/clhuang/heroku-buildpack-webp-binaries.git"
-    }
-  ],
+  },
   "formation": {
-    "web": {
-      "quantity": 1,
-      "size": "basic"
-    }
+    "web": { "quantity": 1, "size": "basic" }
   }
 }

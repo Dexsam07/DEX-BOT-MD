@@ -28,7 +28,7 @@ function generateHelpMessage() {
     message += '╔══════════════════════════════════════════════════════════╗\n';
     message += `║            ♡  ${settings.botName?.padEnd(28) || 'DEX-MD'.padEnd(28)}  ♡            ║\n`;
     message += '╠══════════════════════════════════════════════════════════╣\n';
-    message += `║  Version  ✦  ${settings.version?.padEnd(30) || '3.0.0'.padEnd(30)} ║\n`;
+    message += `║  Version  ✦  ${settings.version?.padEnd(30) || '5.0.2'.padEnd(30)} ║\n`;
     message += `║  Owner    ✦  ${settings.botOwner?.padEnd(30) || 'Mr Shyam Hacker'.padEnd(30)} ║\n`;
     message += `║  YT       ✦  ${(global.ytch || 'https://youtube.com/@Dex_shyam_07').padEnd(30)} ║\n`;
     message += '╚══════════════════════════════════════════════════════════╝\n\n';

@@ -237,7 +237,7 @@ module.exports = {
                 bot: settings.botName,
                 prefix: settings.prefixes.join(', '),
                 total: commandHandler.commands.size,
-                version: settings.version || '5.0.0',
+                version: settings.version || '5.0.2',
                 time: formatTime()
             },
             categories: commandHandler.categories

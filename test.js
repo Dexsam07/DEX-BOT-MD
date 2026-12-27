@@ -1,62 +1,33 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const chalk = require('chalk');
 
-const folders = [
-  path.join(__dirname, './lib'),
-  path.join(__dirname, './plugins')
-];
+// Syntax check har JS file ka (require nahi karte: side-effect / missing
+// optional packages se test crash nahi hona chahiye).
+const folders = ['lib', 'commands'];
+let total = 0, ok = 0, bad = 0;
 
-let totalFiles = 0;
-let okFiles = 0;
-let errorFiles = 0;
-
-folders.forEach(folder => {
-  if (!fs.existsSync(folder)) {
-    console.log(chalk.yellow(`⚠️ Folder not found: ${folder}`));
-    return;
-  }
-
-  const files = fs.readdirSync(folder).filter(file => file.endsWith('.js'));
-  
-  files.forEach(file => {
-    totalFiles++;
-    const filePath = path.join(folder, file);
-
+for (const folder of folders) {
+  const dir = path.join(__dirname, folder);
+  if (!fs.existsSync(dir)) { console.log(`Folder nahi mila: ${folder}`); continue; }
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.js'))) {
+    total++;
     try {
-      const code = fs.readFileSync(filePath, 'utf-8');
-      new vm.Script(code); 
-
-      try {
-        delete require.cache[require.resolve(filePath)];
-      } catch (e) {}
-      
-      const moduleExport = require(filePath);
-      if (folder.includes('plugins')) {
-        if (!moduleExport.command && !moduleExport.handler) {
-          throw new Error("Missing 'command' or 'handler' export. Check your module.exports structure.");
-        }
-      }
-
-      okFiles++;
+      new vm.Script(fs.readFileSync(path.join(dir, file), 'utf-8'), { filename: file });
+      ok++;
     } catch (e) {
-      errorFiles++;
-      console.error(chalk.red(`❌ ERROR in ${filePath}:`));
-      console.error(chalk.white(`   ${e.message}\n`)); 
+      bad++;
+      console.error(`SYNTAX ERROR ${folder}/${file}: ${e.message}`);
     }
-  });
-});
-
-console.log(chalk.blueBright(`\n🎯 Validation Summary:`));
-console.log(chalk.blueBright(`Total files checked: ${totalFiles}`));
-console.log(chalk.greenBright(`✅ OK files: ${okFiles}`));
-
-if (errorFiles > 0) {
-  console.log(chalk.redBright(`❌ Files with errors: ${errorFiles}\n`));
-  process.exit(1);
-} else {
-  console.log(chalk.green('✨ All files passed validation!\n'));
-  process.exit(0);
+  }
+}
+for (const file of ['index.js', 'main.js', 'config.js', 'settings.js', 'cleanup.js']) {
+  const p = path.join(__dirname, file);
+  if (!fs.existsSync(p)) continue;
+  total++;
+  try { new vm.Script(fs.readFileSync(p, 'utf-8'), { filename: file }); ok++; }
+  catch (e) { bad++; console.error(`SYNTAX ERROR ${file}: ${e.message}`); }
 }
 
+console.log(`Syntax check: ${ok}/${total} OK, ${bad} errors`);
+process.exit(bad > 0 ? 1 : 0);

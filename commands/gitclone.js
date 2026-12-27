@@ -1,4 +1,4 @@
-const { isOwnerOrSudo } = require('../lib/isOwner');
+const isOwnerOrSudo = require('../lib/isOwner');
 
 // Helper for newsletter context
 function getNewsletterInfo() {

@@ -1,0 +1,15 @@
+# Session / credentials - kabhi commit mat karo
+session/
+*.creds.json
+creds.json
+
+# Secrets / env
+.env
+.env.*
+
+# Runtime data
+baileys_store.json
+error.log
+tmp/
+temp/
+node_modules/

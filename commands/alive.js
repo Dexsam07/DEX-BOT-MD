@@ -54,7 +54,7 @@ async function aliveCommand(sock, chatId, message) {
 ╔══════════════════════════════════════════╗
 ║           🌟 DEX BOT IS ALIVE 🌟          ║
 ╠══════════════════════════════════════════╣
-║  📌 Version   : ${settings.version || '5.0.0'}
+║  📌 Version   : ${settings.version || '5.0.2'}
 ║  📡 Status    : 🟢 Online & Ready
 ║  ⏱️ Uptime    : ${uptimeFormatted}
 ║  💾 RAM       : ${formatMemory(usedMem)} / ${formatMemory(totalMem)} (${memUsagePercent}%)

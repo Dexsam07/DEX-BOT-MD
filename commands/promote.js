@@ -1,4 +1,4 @@
-const { isAdmin } = require('../lib/isAdmin');
+const isAdmin = require('../lib/isAdmin');
 
 // Helper for newsletter context
 function getNewsletterInfo() {

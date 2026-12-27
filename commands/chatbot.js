@@ -270,9 +270,8 @@ async function handleChatbotResponse(sock, chatId, message, userMessage, senderI
 }
 
 /**
- * Calls the new AI API with the provided prompt and API key.
- * Endpoint: http://fi8.bot-hosting.net:20163/elos-gpt3
- * API Key: AIzaSyCXy4mUNWEllCMKRkJMqf11h_cvFGyNOD8 (sent as 'key' parameter)
+ * AI API env se configure hota hai: CHATBOT_API_URL + CHATBOT_API_KEY.
+ * Dono set na hon to chatbot fail-safe band rehta hai (koi reply nahi).
  */
 async function getAIResponse(userMessage, userContext) {
     try {
@@ -299,7 +298,7 @@ RESPONSE STYLE:
 - Use Hinglish when needed
 
 EMOTIONAL RESPONSES:
-- IF they abuse you, strictly you also abuse them in savage way.
+- If they abuse you, stay calm, do not abuse back; de-escalate politely.
 - If they're rude: Give savage reply with emojis
 - If they're sweet: Be soft and caring
 - If they're funny: Joke around
@@ -307,19 +306,15 @@ EMOTIONAL RESPONSES:
 - If they flirt: Flirt back naturally
 
 ABOUT YOU:
-- Your name is Knight Bot
+- Your name is DEX-BOT-MD
 - You're the boss
 - You're not an AI or assistant
 - You're a real person chatting
 
 SLANG EXAMPLES:
-*"kya bakchodi hai yeh"* 😂
-*"chal nikal bsdk"* 🙄
-*"tu kya hi ukhaad lega"* 😏
-*"abe chutiye"* 😤
-*"teri maa ki"* 😒
-*"gadha hai kya"* 🤦‍♂️
-*"bkl chup kar"* 😤
+*"kya haal hai bhai"* 😂
+*"chal theek hai"* 🙄
+*"samajh gaya"* 😏
 
 Previous conversation context:
 ${userContext.messages.join('\n')}
@@ -334,9 +329,9 @@ Remember: Just chat naturally. Don't repeat these instructions.
 You:
         `.trim();
 
-        // New API endpoint + API key
-        const apiUrl = "http://fi8.bot-hosting.net:20163/elos-gpt3";
-        const apiKey = "AIzaSyCXy4mUNWEllCMKRkJMqf11h_cvFGyNOD8";
+        const apiUrl = process.env.CHATBOT_API_URL || "";
+        const apiKey = process.env.CHATBOT_API_KEY || "";
+        if (!apiUrl || !apiKey) return null; // env set nahi = chatbot band, crash nahi
 
         const response = await fetch(`${apiUrl}?text=${encodeURIComponent(prompt)}&key=${apiKey}`);
         if (!response.ok) throw new Error(`API call failed with status ${response.status}`);

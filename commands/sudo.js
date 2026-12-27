@@ -19,6 +19,11 @@ async function sudoCommand(sock, chatId, message) {
     const args = rawText.trim().split(' ').slice(1);
     const sub = (args[0] || '').toLowerCase();
 
+    if (!isOwner) {
+        await sock.sendMessage(chatId, { text: '❌ Sirf owner/sudo hi .sudo use kar sakta hai.' },{quoted :message});
+        return;
+    }
+
     if (!sub || !['add', 'del', 'remove', 'list'].includes(sub)) {
         await sock.sendMessage(chatId, { text: 'Usage:\n.sudo add <@user|number>\n.sudo del <@user|number>\n.sudo list' },{quoted :message});
         return;

@@ -69,9 +69,9 @@ Channel: **DEX SHYAM TECH** · WhatsApp Channel: https://whatsapp.com/channel/00
 
 ### 2. Pair code lo
 <p>
-  <a href="https://dex-pair-ai-nhc6.onrender.com/"><img src="https://img.shields.io/badge/GET_PAIR_CODE-FAST-ff3366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Fast Pair Code"/></a>
-  <a href="https://as-dex-pair.onrender.com/"><img src="https://img.shields.io/badge/Stable_Pair_Code-00cc99?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Stable Pair Code"/></a>
+  <a href="https://dex-shyam.up.railway.app/session"><img src="https://img.shields.io/badge/Get%20Session%20ID-Pair%20Code-00C853?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Get Session ID"/></a>
 </p>
+Pairing site par **Pair Code** ya **QR Code** choose karo aur generated session ID (`DEX~` se shuru) copy karke hosting ke `SESSION_ID` variable me lagao.
 
 ### 3. Hosting par lagao
 Ye bot **long-running** hai — 24/7 chalne wali hosting chahiye (bot panel / VPS / Docker). Serverless hosting (jaise Vercel) par ye nahi chalega.
@@ -133,6 +133,9 @@ MIT License — [LICENSE](LICENSE) dekho.
 Ye project WhatsApp se affiliated nahi hai. Bot ka galat istemal (spam/bulk) karne par number ban ho sakta hai — apni zimmedari par use karo.
 
 <div align="center">
+
+<a href="https://whatsapp.com/channel/0029VbBgXTsKwqSKZKy38w2o"><img src="https://img.shields.io/badge/Join-WhatsApp%20Channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp Channel"/></a>
+<a href="https://wa.me/639542842622"><img src="https://img.shields.io/badge/Contact-%2B63%20954%20284%202622-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Contact"/></a>
 
 **Developed with ❤️ by Dex Shyam Chaudhari**
 **© 2026 DEX SHYAM TECH**

@@ -1,7 +1,11 @@
 const axios = require('axios');
 module.exports = async function (sock, chatId) {
   try {
-    const apiKey = 'dcd720a6f1914e2d9dba9790c188c08c'; // Replace with your NewsAPI key
+    const apiKey = process.env.NEWS_API_KEY || '';
+    if (!apiKey) {
+      await sock.sendMessage(chatId, { text: '❌ News ke liye NEWS_API_KEY env set karo.' });
+      return;
+    }
     const response = await axios.get(`https://newsapi.org/v2/top-headlines?country=us&apiKey=${apiKey}`, {
       timeout: 30000
     });

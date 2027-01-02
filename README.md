@@ -108,6 +108,8 @@ docker run -e OWNER_NUMBER=91XXXXXXXXXX -v dex-session:/app/session dex-bot-md
 | `PAIRING_NUMBER` | Pairing code ke liye apna number | Optional |
 | `GIPHY_API_KEY` | `.gif` command ke liye apni key | Optional |
 | `TENOR_API_KEY` | `.emojimix` ke liye apni key | Optional |
+| `OPENWEATHER_API_KEY` | `.weather` ke liye apni key | Optional |
+| `NEWS_API_KEY` | `.news` ke liye apni key | Optional |
 | `CHATBOT_API_URL` + `CHATBOT_API_KEY` | `.chatbot` ke liye apna AI endpoint | Optional |
 
 API keys code me hard-code nahi hain — sab env se aati hain. Key na ho to wo feature band rahega, bot crash nahi karega.

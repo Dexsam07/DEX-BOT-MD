@@ -1,7 +1,11 @@
 const axios = require('axios');
 module.exports = async function (sock, chatId, message, city) {
   try {
-    const apiKey = '4902c0f2550f58298ad4146a92b65e10'; // Replace with your OpenWeather API Key
+    const apiKey = process.env.OPENWEATHER_API_KEY || '';
+    if (!apiKey) {
+      await sock.sendMessage(chatId, { text: '❌ Weather ke liye OPENWEATHER_API_KEY env set karo.' }, { quoted: message });
+      return;
+    }
     const response = await axios.get(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`, {
       timeout: 30000
     });
